@@ -1,0 +1,15 @@
+* Mi Filtro Chebyshev Automatizado
+* 1. La Señal de entrada (Fuente V1 conectada entre IN y 0 con amplitud AC 1)
+V1 IN 0 AC 1
+
+* 2. El bloque de Laplace (Aquí pegamos tus coeficientes exactos)
+E1 OUT 0 IN 0 Laplace=42171969.43281842 / (1*s^3 + 2.68514517e+02*s^2 + 3.32138155e+05*s + 4.21719694e+07)
+
+* 3. Una resistencia de carga para cerrar el circuito (1 kilo-ohmio)
+R1 OUT 0 1k
+
+* 4. El comando de simulación (Análisis AC, 100 puntos por década, de 1Hz a 1000Hz)
+.ac dec 100 1 1000
+
+* Fin del archivo
+.end
